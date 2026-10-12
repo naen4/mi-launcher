@@ -1,1 +1,0 @@
-An open source Niagara Launcher alternative — a minimal, list-based home screen

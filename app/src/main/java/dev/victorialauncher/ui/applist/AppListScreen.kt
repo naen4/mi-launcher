@@ -197,6 +197,10 @@ private const val COMMIT_FRACTION = 0.4f
 private const val EDGE_STRETCH_DAMPING = 0.55f
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
+
+/** Distancia máxima (en filas) para la que el salto a una letra se anima. */
+private const val SMOOTH_JUMP_ROWS = 14
+
 @Composable
 fun AppListScreen(
     model: AppListModel,
@@ -649,7 +653,14 @@ fun AppListScreen(
             withFrameNanos { }
         }
 
-        listState.scrollToItem(scrubRowIndex)
+        // Saltos cortos (letras vecinas) se animan para que la lista se deslice en vez de
+        // saltar; los largos van directo, como antes, para no hacer esperar al dedo.
+        val from = listState.firstVisibleItemIndex
+        if (kotlin.math.abs(scrubRowIndex - from) <= SMOOTH_JUMP_ROWS) {
+            listState.animateScrollToItem(scrubRowIndex)
+        } else {
+            listState.scrollToItem(scrubRowIndex)
+        }
         highlightRange = scrubRowIndex until end
         // A fresh placement opens the room again; from here the ratchet only closes it.
         gapCeilingPx = Float.MAX_VALUE

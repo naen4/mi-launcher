@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package dev.victorialauncher.ui.common
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.produceState
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import androidx.compose.foundation.clickable
@@ -59,7 +62,9 @@ fun IconPickerScreen(
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as VictoriaApp
-    val packs = remember { app.iconPackRepository.getInstalledIconPacks() }
+    val packs by produceState(initialValue = app.iconPackRepository.cachedIconPacks()) {
+        value = withContext(Dispatchers.IO) { app.iconPackRepository.getInstalledIconPacks() }
+    }
     // Null means All: browse or search every pack at once. Picking a pack narrows both.
     var selectedPack by remember { mutableStateOf<String?>(null) }
     // Seeded with the app's own name, because that is what you came here to find. It also

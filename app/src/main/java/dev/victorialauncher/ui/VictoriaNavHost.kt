@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package dev.victorialauncher.ui
 
+import androidx.compose.runtime.produceState
 import android.app.Activity.RESULT_OK
 import android.appwidget.AppWidgetManager
 import android.content.BroadcastReceiver
@@ -696,7 +697,9 @@ fun VictoriaNavHost(
         }
 
         composable("settings") {
-            val iconPacks = remember { app.iconPackRepository.getInstalledIconPacks() }
+            val iconPacks by produceState(initialValue = app.iconPackRepository.cachedIconPacks()) {
+                value = withContext(Dispatchers.IO) { app.iconPackRepository.getInstalledIconPacks() }
+            }
             val listenerEnabled = remember(homeIntentTick) { isListenerEnabled(context) }
             SettingsScreen(
                 hiddenCount = hiddenShownCount,

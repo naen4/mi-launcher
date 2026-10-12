@@ -18,6 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.key
+import android.view.ViewGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -57,6 +62,9 @@ import androidx.compose.ui.res.stringResource
 
 /** How long the page dots stay up after a swipe settles. */
 private const val DOTS_LINGER_MS = 1200L
+
+/** Páginas virtuales del bucle infinito; de sobra para no llegar nunca al borde. */
+private const val LOOP_PAGES = 100_000
 
 data class WidgetSlotActions(
     val onAddWidget: () -> Unit,
@@ -120,25 +128,53 @@ fun WidgetSlot(
                 }
             }
         } else {
-            val pagerState = rememberPagerState(pageCount = { widgetIds.size })
-            // HOME means the home screen as you left it set up, not as you last flicked
-            // through it. Animated rather than snapped: the screen is in front of you when it
-            // happens, and a stack that jumps has nothing to say about where it went.
+            val count = widgetIds.size
+            val looping = count > 1
+            // Bucle infinito: con más de un widget el pager tiene un número enorme de páginas
+            // virtuales y cada una muestra el widget (página % count). Se arranca en el
+            // centro, alineado al primer widget, así se puede deslizar sin fin en ambos sentidos.
+            val virtualCount = if (looping) LOOP_PAGES else 1
+            val startPage = if (looping) (LOOP_PAGES / 2) - ((LOOP_PAGES / 2) % count) else 0
+            // Al cambiar la cantidad de widgets, el mapeo página→widget cambia; se rehace el
+            // estado para volver a empezar en el primero.
+            val pagerState = key(count) {
+                rememberPagerState(initialPage = startPage, pageCount = { virtualCount })
+            }
+            // Una vista por widget, reutilizada entre páginas virtuales: así el widget no se
+            // reconstruye (ni pierde lo que ya dibujó) cada vez que vuelve a aparecer.
+            val hostViews = remember { mutableMapOf<Int, AppWidgetHostView>() }
+            LaunchedEffect(widgetIds) {
+                hostViews.keys.retainAll(widgetIds.toSet())
+            }
+            // HOME vuelve al primer widget por el camino más corto.
             LaunchedEffect(homeIntentTick) {
-                if (homeIntentTick > 0 && pagerState.currentPage != 0) {
-                    pagerState.animateScrollToPage(0)
+                val r = pagerState.currentPage % count
+                if (homeIntentTick > 0 && r != 0) {
+                    val target = if (r <= count / 2) pagerState.currentPage - r
+                    else pagerState.currentPage + (count - r)
+                    pagerState.animateScrollToPage(target)
                 }
             }
             HorizontalPager(
                 state = pagerState,
-                // Keyed by widget id so adding or removing one doesn't rebuild every host
-                // view; neighbors stay alive so a swipe doesn't land on a blank page.
-                key = { widgetIds[it] },
-                beyondViewportPageCount = 1,
+                // Con 2 widgets, precargar vecinos pondría el mismo widget en dos páginas a
+                // la vez (y una vista solo puede estar en un sitio). Desde 3 sí se precarga.
+                beyondViewportPageCount = if (count >= 3) 1 else 0,
+                flingBehavior = PagerDefaults.flingBehavior(
+                    state = pagerState,
+                    snapAnimationSpec = spring(
+                        dampingRatio = Spring.DampingRatioNoBouncy,
+                        stiffness = Spring.StiffnessMediumLow,
+                    ),
+                ),
                 modifier = Modifier.fillMaxSize(),
             ) { page ->
-                val id = widgetIds[page]
-                WidgetPage(widgetId = id, onPressAndHold = { x, y -> openMenu(id, x, y) })
+                val id = widgetIds[page % count]
+                WidgetPage(
+                    widgetId = id,
+                    hostViews = hostViews,
+                    onPressAndHold = { x, y -> openMenu(id, x, y) },
+                )
             }
 
             if (widgetIds.size > 1) {
@@ -169,7 +205,7 @@ fun WidgetSlot(
                             modifier = Modifier
                                 .size(6.dp)
                                 .background(
-                                    color = Color.White.copy(alpha = if (index == pagerState.currentPage) 0.9f else 0.35f),
+                                    color = Color.White.copy(alpha = if (index == pagerState.currentPage % count) 0.9f else 0.35f),
                                     shape = CircleShape,
                                 ),
                         )
@@ -230,7 +266,11 @@ fun WidgetSlot(
 
 /** One hosted widget. [onLongPress] carries the press position in this page's local pixels. */
 @Composable
-private fun WidgetPage(widgetId: Int, onPressAndHold: (x: Float, y: Float) -> Unit) {
+private fun WidgetPage(
+    widgetId: Int,
+    hostViews: MutableMap<Int, AppWidgetHostView>,
+    onPressAndHold: (x: Float, y: Float) -> Unit,
+) {
     val context = LocalContext.current
     val app = context.applicationContext as VictoriaApp
     val appWidgetManager = remember { AppWidgetManager.getInstance(context) }
@@ -280,9 +320,11 @@ private fun WidgetPage(widgetId: Int, onPressAndHold: (x: Float, y: Float) -> Un
             // widget but it is still a home screen.
             // createView already binds the id to the view; calling setAppWidget after it is
             // not a second helping of the same thing — see the update block.
-            val hostView = runCatching {
+            // Reutiliza la vista si este widget ya se mostró en otra página virtual del bucle.
+            val hostView = hostViews[widgetId] ?: runCatching {
                 app.widgetHost.createView(ctx, widgetId, providerInfo)
-            }.getOrNull()
+            }.getOrNull()?.also { hostViews[widgetId] = it }
+            (hostView?.parent as? ViewGroup)?.removeView(hostView)
             LongPressFrameLayout(ctx).apply {
                 hostView?.let { addView(it) }
                 onLongPress = { x, y -> onPressAndHold(x, y) }

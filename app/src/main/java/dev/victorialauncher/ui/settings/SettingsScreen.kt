@@ -1038,7 +1038,7 @@ fun SettingsScreen(
                             label = stringResource(R.string.settings_crash_copy),
                             detail = stringResource(R.string.settings_crash_detail),
                             onClick = {
-                                clipboard.setPrimaryClip(ClipData.newPlainText("Victoria crash", crash))
+                                clipboard.setPrimaryClip(ClipData.newPlainText("Mi Launcher error", crash))
                                 Toast.makeText(context, R.string.settings_crash_copied, Toast.LENGTH_SHORT).show()
                                 CrashLog.clear(context)
                                 crashCleared = true

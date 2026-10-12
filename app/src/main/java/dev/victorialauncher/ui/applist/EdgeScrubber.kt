@@ -8,6 +8,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,6 +44,15 @@ private const val BELL_AMPLITUDE_DP = 112f
 
 /** Half the letter cell, so the peak is measured by its edge rather than its middle. */
 private const val LETTER_HALF_DP = 10f
+
+/**
+ * Suavizado de la onda, al estilo Niagara. La cresta sigue al dedo con un pequeño retraso en
+ * vez de saltar con cada evento táctil, y la onda crece al tocar y se recoge al soltar en
+ * lugar de aparecer y desaparecer de golpe. Tiempos en segundos (constante de tiempo).
+ */
+private const val FOLLOW_TAU_S = 0.045f
+private const val GROW_TAU_S = 0.07f
+private const val SETTLE_TAU_S = 0.13f
 
 /**
  * Where the letter bubble starts, kept a fixed gap beyond the peak of the bell.
@@ -70,6 +87,33 @@ fun EdgeScrubber(
     val sigmaPx = 2.6f * spacingPx
     val bellPx = BELL_AMPLITUDE_DP * density
 
+    // Posición suavizada de la cresta y cuánto está "levantada" la onda (0 plana, 1 completa).
+    // Se leen dentro de graphicsLayer, así que solo cuestan un redibujado por cuadro.
+    var smoothY by remember { mutableFloatStateOf(0f) }
+    var envelope by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(Unit) {
+        snapshotFlow { scrubY() != null }.collectLatest { touching ->
+            if (touching && envelope < 0.01f) scrubY()?.let { smoothY = it }
+            var last = withFrameNanos { it }
+            while (true) {
+                val now = withFrameNanos { it }
+                val dt = ((now - last) / 1_000_000_000f).coerceIn(0f, 0.05f)
+                last = now
+                val target = scrubY()
+                if (target != null) {
+                    smoothY += (target - smoothY) * (1f - exp(-dt / FOLLOW_TAU_S))
+                }
+                val goal = if (target != null) 1f else 0f
+                val tau = if (target != null) GROW_TAU_S else SETTLE_TAU_S
+                envelope += (goal - envelope) * (1f - exp(-dt / tau))
+                if (target == null && envelope < 0.003f) {
+                    envelope = 0f
+                    break
+                }
+            }
+        }
+    }
+
     Box(
         modifier = modifier
             // Wide enough for the inset, the letter cell and the whole outward bulge — at
@@ -88,12 +132,12 @@ fun EdgeScrubber(
                     .offset { IntOffset(0, (centerY - spacingPx / 2f).roundToInt()) }
                     .width(20.dp)
                     .graphicsLayer {
-                        val y = scrubY()
-                        val gain = if (y == null) {
+                        val env = envelope
+                        val gain = if (env <= 0f) {
                             0f
                         } else {
-                            val d = y - centerY
-                            exp(-(d * d) / (2f * sigmaPx * sigmaPx))
+                            val d = smoothY - centerY
+                            env * exp(-(d * d) / (2f * sigmaPx * sigmaPx))
                         }
 
                         // Position only — the glyph is never scaled.

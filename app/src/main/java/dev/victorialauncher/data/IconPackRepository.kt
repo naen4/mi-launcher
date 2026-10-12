@@ -15,17 +15,39 @@ class IconPackRepository(private val context: Context) {
     private val discoveryIntents = listOf(
         "com.novalauncher.THEME",
         "org.adw.launcher.THEMES",
+        "org.adw.launcher.icons.ACTION_PICK_ICON",
+        "org.adw.ActivityStarter.THEMES",
         "com.anddoes.launcher.THEME",
         "com.teslacoilsw.launcher.THEME",
         "com.gau.go.launcherex.theme",
+        "com.fede.launcher.THEME_ICONPACK",
+        "com.dlto.atom.launcher.THEME",
+        "ginlemon.smartlauncher.THEMES",
+        "com.lge.launcher2.THEME",
+        "net.oneplus.launcher.icons.ACTION_PICK_ICON",
+        "com.android.launcher3.THEME",
+        "app.lawnchair.icons.THEMED_ICON",
     )
 
+    @Volatile
+    private var cachedPacks: List<IconPackInfo>? = null
+
+    /** Lo último que se encontró, sin volver a buscar (vacío si aún no se ha buscado). */
+    fun cachedIconPacks(): List<IconPackInfo> = cachedPacks ?: emptyList()
+
+    /**
+     * Paquetes de iconos instalados. Primero por las acciones que declaran los packs; luego,
+     * como respaldo, cualquier app que traiga un `appfilter.xml` — así aparece también un
+     * pack hecho a mano que no declare ninguna de esas acciones. Es lento (mira cada app),
+     * así que se llama fuera del hilo principal y el resultado se guarda.
+     */
     fun getInstalledIconPacks(): List<IconPackInfo> {
         val pm = context.packageManager
         val packs = LinkedHashMap<String, IconPackInfo>()
         for (action in discoveryIntents) {
             @Suppress("DEPRECATION")
-            val resolveInfos = pm.queryIntentActivities(Intent(action), 0)
+            val resolveInfos = runCatching { pm.queryIntentActivities(Intent(action), 0) }
+                .getOrDefault(emptyList())
             for (ri in resolveInfos) {
                 val pkg = ri.activityInfo?.packageName ?: continue
                 if (!packs.containsKey(pkg)) {
@@ -33,7 +55,21 @@ class IconPackRepository(private val context: Context) {
                 }
             }
         }
-        return packs.values.toList()
+        @Suppress("DEPRECATION")
+        val installed = runCatching { pm.getInstalledApplications(0) }.getOrDefault(emptyList())
+        for (ai in installed) {
+            val pkg = ai.packageName
+            if (pkg in packs || pkg == context.packageName) continue
+            if ((ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) continue
+            val hasAppFilter = runCatching {
+                val res = pm.getResourcesForApplication(ai)
+                res.getIdentifier("appfilter", "xml", pkg) != 0
+            }.getOrDefault(false)
+            if (hasAppFilter) {
+                packs[pkg] = IconPackInfo(pkg, ai.loadLabel(pm)?.toString() ?: pkg)
+            }
+        }
+        return packs.values.sortedBy { it.label.lowercase() }.also { cachedPacks = it }
     }
 
     /**

@@ -82,7 +82,7 @@
         <service
             android:name=".service.VictoriaAccessibilityService"
             android:exported="true"
-            android:label="Victoria Launcher gestures"
+            android:label="Mi Launcher gestos"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -135,7 +135,7 @@
         <service
             android:name=".media.NowPlayingListenerService"
             android:exported="true"
-            android:label="Victoria Launcher Now Playing"
+            android:label="Mi Launcher reproduciendo"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
