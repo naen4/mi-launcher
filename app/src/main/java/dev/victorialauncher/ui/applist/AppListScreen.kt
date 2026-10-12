@@ -196,11 +196,10 @@ private const val COMMIT_FRACTION = 0.4f
  */
 private const val EDGE_STRETCH_DAMPING = 0.55f
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
-
 /** Distancia máxima (en filas) para la que el salto a una letra se anima. */
 private const val SMOOTH_JUMP_ROWS = 14
 
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun AppListScreen(
     model: AppListModel,
