@@ -1,0 +1,399 @@
+<resources>
+    <string name="app_name">Victoria Launcher</string>
+    <string name="accessibility_description">Lets the swipe-down gesture open the notification shade. Victoria Launcher does not read or act on screen content.</string>
+
+    <!-- Shared actions -->
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_create">Create</string>
+    <string name="action_done">Done</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_app_info">App info</string>
+    <string name="action_edit_layout">Edit layout</string>
+    <string name="action_edit_icon_and_name">Edit icon &amp; name</string>
+    <string name="action_move_to_folder">Move to folder…</string>
+    <string name="action_change_icon">Change icon…</string>
+    <string name="action_open_settings">Victoria Launcher settings</string>
+    <string name="action_remove_shortcut">Remove shortcut</string>
+
+    <!-- Home screen -->
+    <string name="home_drag_handle">Reorder</string>
+    <string name="home_no_favorites_title">No favorites yet</string>
+    <string name="home_no_favorites_body">Touch the screen edge to open the app list, or pick your favorites from the list below.</string>
+    <string name="home_choose_favorites">Choose favorites</string>
+    <string name="home_folder_choose_apps">Manage folder</string>
+    <string name="home_folder_delete">Delete folder</string>
+    <string name="home_folder_remove_app">Remove from folder</string>
+    <string name="home_folder_empty">Empty — long-press the folder to choose apps</string>
+    <string name="home_folder_name_label">Folder name</string>
+    <string name="home_folder_use_previews">Use app previews</string>
+    <string name="home_display_name_label">Display name</string>
+
+    <!-- Edit-mode drag handles -->
+    <string name="handle_side_padding">Side padding</string>
+    <string name="handle_widget_top">Widget top</string>
+    <string name="handle_widget_bottom">Widget bottom</string>
+    <string name="handle_widget_height">Widget height</string>
+    <string name="handle_widget_side_padding">Widget side padding</string>
+    <string name="handle_widget_offset_x">Widget left / right</string>
+    <string name="handle_az_range">A-Z strip range</string>
+    <string name="edit_value_range">%1$d to %2$d dp</string>
+    <string name="handle_favorites_top">Favorites top</string>
+    <string name="handle_favorites_bottom">Favorites bottom</string>
+    <string name="handle_now_playing_top">Now Playing top</string>
+    <string name="handle_now_playing_bottom">Now Playing bottom</string>
+    <string name="handle_now_playing_height">Now Playing height</string>
+
+    <!-- App list -->
+    <string name="applist_add_favorite">Add to favorites</string>
+    <string name="applist_remove_favorite">Remove from favorites</string>
+    <string name="applist_hide">Hide from list</string>
+    <string name="applist_unhide">Show in list</string>
+
+    <string name="applist_band_hint">Drag the band to move it, or either handle to resize it</string>
+    <string name="applist_band_top">Top of the A-Z strip</string>
+    <string name="applist_band_bottom">Bottom of the A-Z strip</string>
+
+    <string name="applist_search">Search apps</string>
+
+    <!-- Toasts -->
+    <string name="toast_enable_accessibility_shade">Enable Victoria Launcher in Settings → Accessibility to open notifications</string>
+    <string name="toast_enable_accessibility_lock">Enable Victoria Launcher in Settings → Accessibility to lock the screen</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Victoria settings</string>
+    <string name="settings_section_home">Home screen</string>
+    <string name="settings_section_app_list">App list</string>
+    <string name="settings_section_gestures">Gestures</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_preview">Preview</string>
+    <string name="settings_search">Search settings</string>
+    <string name="settings_corner_search">Open the search</string>
+    <string name="settings_corner_button">Button in the bottom corner</string>
+    <string name="settings_last_letter">Every letter on the same line</string>
+    <string name="settings_last_letter_detail">Letters at the end of the list reach the same line as the rest. Costs a screen of empty space under the last app</string>
+    <string name="settings_auto_keyboard">Open the keyboard with the list</string>
+    <string name="settings_auto_keyboard_detail">Start typing as soon as the app list opens. Off, the keyboard waits until you tap the search box</string>
+    <string name="settings_settings_row">Settings row in the app list</string>
+    <string name="settings_settings_row_detail">The row after Z that opens these settings. A long press on the wallpaper reaches them either way</string>
+    <string name="settings_search_none">Nothing matches that</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_apps">Apps</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_preview_sample">Sample app</string>
+    <string name="settings_icon_pack">Icon pack</string>
+    <string name="settings_icon_pack_default">Default</string>
+    <string name="settings_icons_favorites">Icons on favorites</string>
+    <string name="settings_icons_app_list">Icons in the app list</string>
+    <string name="settings_list_headers">Letter headings</string>
+    <string name="settings_list_headers_detail">Off gives one continuous list. The A-Z strip still jumps to the letter</string>
+    <string name="settings_notification_badges">Notification count on icons</string>
+    <string name="settings_notification_badges_detail">Needs the same notification access Now Playing does. Counts only, never what a notification says</string>
+    <string name="settings_section_top">Where a letter lands</string>
+    <string name="settings_close_folder">Close a folder after opening an app</string>
+    <string name="settings_close_folder_detail">Off leaves it open until you close it yourself</string>
+    <string name="settings_favorites_source">Favorites</string>
+    <string name="settings_frequent_count">How many</string>
+    <string name="favorites_source_manual">The list you keep</string>
+    <string name="favorites_source_frequent">Most used</string>
+    <string name="settings_icon_pack_no_icons">None</string>
+    <string name="settings_icon_pack_none">No icon pack apps found on this device.</string>
+    <string name="settings_icon_size">Icon size</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="settings_favorite_spacing">Spacing between favorites</string>
+    <string name="settings_font">Font</string>
+    <string name="settings_text_color">Text color</string>
+    <string name="settings_text_color_detail">Auto reads the wallpaper and picks whichever is legible</string>
+    <string name="settings_show_names">Show app names beside favorite icons</string>
+    <string name="settings_hide_status_bar">Hide status bar on the home screen</string>
+    <string name="settings_hide_status_bar_applist">Hide status bar in the app list</string>
+    <string name="settings_status_bar_timeout">Status bar stays for</string>
+    <string name="settings_dim_home">Dim wallpaper on home screen</string>
+    <string name="settings_dim_applist">Dim wallpaper behind app list</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_detail">Follows your system\'s touch feedback setting</string>
+    <string name="settings_edge_side">Which edge opens the app list</string>
+    <string name="settings_double_tap_lock">Double-tap to lock screen</string>
+    <string name="settings_double_tap_lock_detail">Tap the A-Z strip twice</string>
+    <string name="settings_lock_needs_accessibility">Needs Victoria Launcher enabled under Accessibility. If that switch is greyed out, open App info and allow restricted settings from the ⋮ menu first.</string>
+    <string name="settings_az_visibility">Show A-Z on the home screen</string>
+    <string name="az_visibility_never">Never</string>
+    <string name="az_visibility_landscape">Landscape</string>
+    <string name="az_visibility_always">Always</string>
+    <string name="settings_always_show_az">Always show A-Z</string>
+    <string name="settings_show_alphabet">Show A-Z in app list</string>
+    <string name="applist_search_web">Search the web for \"%1$s\"</string>
+    <string name="settings_web_search">Offer a web search</string>
+    <string name="settings_web_search_detail">When nothing in the list matches what you typed, a row offers the words to your browser. Nothing is sent anywhere unless you tap it</string>
+    <string name="settings_swipe_up_search">Swipe up opens the search</string>
+    <string name="settings_swipe_up_search_detail">Swiping up opens the app list with the cursor already in the search box</string>
+    <string name="app_work_suffix"> (Work)</string>
+    <string name="settings_edge_inset_auto">Make room for the back gesture automatically</string>
+    <string name="settings_edge_inset_auto_detail">Keeps the A-Z strip clear of the edge Android uses for its back swipe. Changes nothing with button navigation</string>
+    <string name="settings_edge_inset">Leave room for the back gesture</string>
+    <string name="settings_mark_work_apps">Mark work apps</string>
+    <string name="settings_mark_work_apps_detail">Apps from a work profile say so after their name, so two copies of the same app can be told apart</string>
+    <string name="settings_dim_others">Dim the rest while sliding A-Z</string>
+    <string name="settings_dim_others_detail">The apps outside the letter you are on fade away, which is what makes it stand out. Off keeps the whole list visible</string>
+    <string name="settings_hold_scroll">Hold a letter to keep scrolling</string>
+    <string name="settings_hold_scroll_detail">Rest your finger on a letter and the list walks on through its apps, for letters with a lot of them</string>
+    <string name="settings_hold_scroll_speed">Scroll speed</string>
+    <string name="settings_edge_band_only">Edge only beside the letters</string>
+    <string name="settings_edge_band_only_detail">The side of the screen opens the app list only where the A-Z strip is, instead of all the way down. Keeps it out of the way of a widget</string>
+    <string name="settings_edge_zone_width">Edge swipe width</string>
+    <string name="settings_swipe_up_list">Swipe up for the app list</string>
+    <string name="settings_swipe_up_list_detail">Push up past the end of the home screen</string>
+    <string name="settings_quick_launch_left">Swipe left below favorites</string>
+    <string name="settings_quick_launch_right">Swipe right below favorites</string>
+    <string name="settings_quick_launch_none">None</string>
+    <string name="settings_search_bar">Search bar in the app list</string>
+    <string name="settings_search_bar_detail">A box for filtering the list by name</string>
+    <string name="settings_search_bar_bottom">Search bar at the bottom</string>
+    <string name="settings_search_hidden">Search finds hidden apps</string>
+    <string name="settings_search_hidden_detail">Apps hidden from the list still turn up when you search for them by name</string>
+    <string name="settings_sort_by_usage">Sort by how often you use apps</string>
+    <string name="settings_sort_by_usage_detail">Within each letter, most used first</string>
+    <string name="settings_alignment_favorites">Favorites alignment</string>
+    <string name="settings_alignment_applist">App list alignment</string>
+    <string name="settings_icon_side">Icon side</string>
+    <string name="settings_shade_gesture">Swipe down for notifications</string>
+    <string name="settings_shade_ready">Ready — pull down on the home screen</string>
+    <string name="settings_shade_not_ready">Pull down on the home screen. If nothing happens, enable Victoria Launcher under Accessibility — and if that switch is greyed out, allow restricted settings from App info first.</string>
+    <string name="settings_enable">Enable</string>
+    <string name="settings_app_info">App info</string>
+    <string name="settings_now_playing_show">Show Now Playing widget</string>
+    <string name="settings_notification_access_granted">Notification access granted</string>
+    <string name="settings_notification_access_missing">Notification access not granted</string>
+    <string name="settings_notification_access_detail">Needed to show the currently playing track</string>
+    <string name="settings_open_settings">Open settings</string>
+    <string name="settings_favorites">Favorites</string>
+    <string name="settings_favorites_detail">Choose which apps sit on the home screen</string>
+    <string name="applist_private_space_section">Private Space</string>
+    <string name="applist_recent_section">Recently installed</string>
+    <string name="settings_stay_private_unlock">Stay in the list after unlocking</string>
+    <string name="settings_stay_private_unlock_detail">Unlocking Private Space keeps the app list open instead of going back to the home screen</string>
+    <string name="settings_private_space_section">Private Space section</string>
+    <string name="settings_private_space_section_detail">Groups the private space apps below the alphabet instead of mixing them in, so the two copies of an app can be told apart</string>
+    <string name="settings_recent_section">Recently installed section</string>
+    <string name="settings_recent_section_detail">Ends the app list with whatever arrived most recently</string>
+    <string name="settings_recent_section_count">How many recent apps</string>
+    <string name="settings_compact_tap">Tap only the icon and name</string>
+    <string name="settings_compact_tap_detail">A favorite opens only when you tap its icon or name, not anywhere along its line</string>
+    <string name="settings_text_shadow_strength">Shadow strength</string>
+    <string name="settings_text_shadow">Shadow behind text</string>
+    <string name="settings_text_shadow_detail">Helps app names stand out over a busy wallpaper. Applied only behind light text, where it adds contrast rather than muddying it</string>
+    <string name="settings_default_launcher">Default launcher</string>
+    <string name="settings_default_launcher_yes">Victoria Launcher</string>
+    <string name="settings_default_launcher_no">Not set — tap to choose</string>
+    <string name="settings_frequent_excluded">Kept out of Most used</string>
+    <string name="settings_frequent_excluded_none">No apps kept out</string>
+    <string name="frequent_excluded_count">Kept out (%1$d)</string>
+    <string name="frequent_excluded_add">Keep an app out</string>
+    <string name="settings_hidden_apps">Hidden apps</string>
+    <string name="hidden_count">%1$d hidden from the app list</string>
+    <string name="hidden_add_apps">Everything else</string>
+    <string name="settings_hidden_none">None hidden</string>
+    <string name="settings_hidden_count">%1$d hidden</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_less">Less</string>
+    <string name="settings_more">More</string>
+
+    <!-- Font choices -->
+    <string name="font_system">System</string>
+    <string name="font_sans_serif">Sans serif</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_monospace">Monospace</string>
+    <string name="font_custom">Custom…</string>
+    <string name="font_custom_pick">Choose a font file</string>
+    <string name="font_custom_detail">A .ttf or .otf file, copied into the launcher so it survives the file moving</string>
+    <string name="font_custom_failed">That file could not be read as a font</string>
+    <string name="text_color_material">Material</string>
+    <string name="text_color_custom">Custom</string>
+    <string name="text_color_pick">Pick a color</string>
+    <string name="settings_swipe_shortcuts">Swipe an app for its shortcuts</string>
+    <string name="settings_swipe_shortcuts_detail">Swipe a favorite or a row in the app list. Apps that publish none do nothing</string>
+    <string name="shortcut_swipe_off">Off</string>
+    <string name="shortcut_swipe_right">Swipe right</string>
+    <string name="shortcut_swipe_left">Swipe left</string>
+    <string name="settings_allow_rotation">Rotate with the device</string>
+    <string name="settings_allow_rotation_detail">Off on phones: sideways there is about a third of the height this layout needs. On by default on tablets</string>
+    <string name="settings_section_backup">Backup</string>
+    <string name="settings_crash_copy">Copy last crash</string>
+    <string name="settings_crash_detail">The launcher stopped unexpectedly. Copy the details to include in a bug report</string>
+    <string name="settings_crash_copied">Crash details copied</string>
+    <string name="settings_export">Export settings</string>
+    <string name="settings_export_detail">Save favorites, folders, layout and everything else to a file</string>
+    <string name="settings_import">Import settings</string>
+    <string name="settings_import_detail">Replace everything with a file saved earlier</string>
+    <string name="settings_export_done">Settings saved</string>
+    <string name="settings_export_done_private_omitted">Settings saved. Apps in your private space were left out.</string>
+    <string name="settings_import_done">Settings restored</string>
+    <string name="settings_backup_failed">That file could not be read</string>
+    <string name="settings_dim_color">Dim color</string>
+    <string name="settings_dim_color_detail">What the wallpaper is dimmed with; the sliders above set how much</string>
+    <string name="color_from_wallpaper">From your wallpaper</string>
+    <string name="icon_shape">Icon shape</string>
+    <string name="icon_shape_detail">Only reshapes adaptive icons; anything older is left as it is</string>
+    <string name="icon_shape_system">System</string>
+    <string name="icon_shape_circle">Circle</string>
+    <string name="icon_shape_rounded">Rounded</string>
+    <string name="icon_shape_square">Square</string>
+    <string name="settings_icon_pack_themed">Themed</string>
+
+    <!-- Text color choices -->
+    <string name="text_color_auto">Auto</string>
+    <string name="text_color_light">Light</string>
+    <string name="text_color_dark">Dark</string>
+
+    <!-- Alignment choices -->
+    <string name="alignment_left">Left</string>
+    <string name="alignment_center">Center</string>
+    <string name="alignment_right">Right</string>
+
+    <!-- Edge choices -->
+    <string name="edge_left">Left</string>
+    <string name="edge_right">Right</string>
+    <string name="edge_both">Both</string>
+
+    <!-- Private space -->
+    <string name="private_space">Private space</string>
+
+    <!-- Favorites / hidden / folder pickers -->
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_count">%1$d on your home screen</string>
+    <string name="folder_title_fallback">Folder</string>
+    <string name="folder_gone">This folder no longer exists.</string>
+    <string name="folder_member_count">%1$d in this folder — drag to reorder</string>
+    <string name="folder_add_apps">Add more</string>
+    <string name="folder_member_missing">App no longer installed</string>
+    <string name="folder_picker_title">Move %1$s to…</string>
+    <string name="folder_picker_app_count">%1$d apps</string>
+    <string name="folder_picker_new">New folder</string>
+    <string name="folder_picker_new_detail">The app moves into the new folder on your home screen.</string>
+
+    <!-- Icon picker -->
+    <string name="icon_picker_title">Icon for %1$s</string>
+    <string name="icon_picker_gallery">Gallery…</string>
+    <string name="icon_picker_all">All</string>
+    <string name="icon_picker_reset">Reset to default</string>
+    <string name="icon_picker_no_packs">No icon packs installed. Install an icon pack from the Play Store, or pick an image from your gallery.</string>
+    <string name="icon_picker_search">Search icons</string>
+    <string name="icon_picker_clear_search">Clear search</string>
+    <string name="icon_picker_not_browsable">This pack didn\'t expose a browsable icon list.</string>
+    <string name="icon_picker_no_matches">No icons match “%1$s”.</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to Victoria</string>
+    <string name="welcome_favorites">Long-press the wallpaper to add favorites, a widget, or open settings.</string>
+    <string name="welcome_widget">Swipe in from either edge of the screen for all your apps, and slide along the A-Z strip to jump to a letter.</string>
+    <string name="welcome_layout">Edit layout lets you move things around and set the spacing.</string>
+    <string name="welcome_got_it">Got it</string>
+
+    <!-- Widgets -->
+    <string name="widget_add">Add widget</string>
+    <string name="widget_clock_label">Clock and date</string>
+    <string name="widget_clock_description">The time and date, in the launcher\'s own style</string>
+    <string name="widget_clock_time">Time</string>
+    <string name="widget_clock_date">Date</string>
+    <string name="widget_clock_hour">Clock</string>
+    <string name="widget_clock_hour_system">System</string>
+    <string name="widget_clock_hour_12">12-hour</string>
+    <string name="widget_clock_hour_24">24-hour</string>
+    <string name="widget_clock_date_format">Date</string>
+    <string name="widget_clock_date_none">No date</string>
+    <string name="widget_clock_size">Time size</string>
+    <string name="widget_clock_date_size">Date size</string>
+    <string name="widget_clock_color">Color</string>
+    <string name="widget_clock_color_pick">Choose</string>
+    <string name="widget_clock_size_preview">12:34</string>
+    <string name="widget_clock_weather">Weather</string>
+    <string name="widget_clock_notifications">Notifications</string>
+    <string name="widget_clock_weather_show">Weather</string>
+    <string name="widget_clock_weather_hide">No weather</string>
+    <string name="widget_clock_weather_celsius">°C</string>
+    <string name="widget_clock_weather_fahrenheit">°F</string>
+    <string name="widget_clock_weather_size">Weather size</string>
+    <string name="widget_clock_weather_opacity">Weather opacity</string>
+    <string name="widget_clock_date_custom_chip">Custom</string>
+    <string name="widget_clock_date_custom">Custom date format</string>
+    <string name="widget_clock_date_custom_label">Pattern</string>
+    <string name="widget_clock_date_custom_invalid">That is not a pattern this can draw</string>
+    <string name="widget_clock_date_custom_hint">d day, M month, y year, E weekday. Repeat a letter for a longer form: d, dd, EEE, EEEE.</string>
+    <string name="widget_clock_agenda">Coming up</string>
+    <string name="widget_clock_event_untitled">(No title)</string>
+    <string name="widget_clock_event_at">%1$s  %2$s</string>
+    <string name="widget_clock_event_tomorrow">Tomorrow</string>
+    <string name="widget_clock_event_day_at">%1$s %2$s</string>
+    <string name="widget_clock_event_day_only">%1$s  %2$s</string>
+    <string name="widget_clock_event_all_day">%1$s  today</string>
+    <string name="widget_clock_event_now">%1$s  now</string>
+    <string name="widget_clock_alarm_at">Alarm %1$s</string>
+    <string name="widget_clock_agenda_show">Coming up</string>
+    <string name="widget_clock_agenda_hide">Nothing</string>
+    <string name="widget_clock_agenda_size">Coming up size</string>
+    <string name="widget_clock_agenda_opacity">Coming up opacity</string>
+    <string name="widget_clock_agenda_count">How many events</string>
+    <string name="widget_clock_agenda_hours">Hours to look ahead</string>
+    <string name="widget_clock_agenda_relative">In 20 minutes</string>
+    <string name="widget_clock_agenda_absolute">At 12:30</string>
+    <string name="widget_clock_alarm_show">Next alarm</string>
+    <string name="widget_clock_alarm_hide">No alarm</string>
+    <string name="widget_clock_agenda_permission">Allow access to your calendar</string>
+    <string name="widget_clock_agenda_empty">Nothing coming up</string>
+    <string name="widget_clock_agenda_hint">Reading your calendar needs permission. Nothing leaves the phone: Victoria has no network access.</string>
+    <string name="widget_clock_weather_opens">What tapping the weather opens</string>
+    <string name="widget_clock_weather_waiting">Waiting for a weather app</string>
+    <string name="widget_clock_weather_hint">Weather comes from a weather app that already has it, so Victoria needs no network access and never asks where you are. In Breezy Weather, turn on Settings → Widgets &amp; Live Wallpaper → Data sharing.</string>
+    <string name="widget_clock_notifications_show">Notification count</string>
+    <string name="widget_clock_notifications_hide">No count</string>
+    <string name="widget_clock_notifications_size">Count size</string>
+    <string name="widget_clock_notifications_opacity">Count opacity</string>
+    <string name="widget_clock_battery">Battery</string>
+    <string name="widget_clock_battery_show">Show</string>
+    <string name="widget_clock_battery_hide">Hide</string>
+    <string name="widget_clock_battery_size">Battery size</string>
+    <string name="widget_clock_battery_percent">%1$d%%</string>
+    <string name="widget_clock_time_opacity">Time opacity</string>
+    <string name="widget_clock_date_opacity">Date opacity</string>
+    <string name="widget_clock_battery_opacity">Battery opacity</string>
+    <string name="widget_add_another">Add another widget</string>
+    <string name="widget_remove_this">Remove this widget</string>
+    <string name="widget_unavailable">This widget is no longer available</string>
+    <string name="widget_change_settings">Change widget settings</string>
+    <string name="widget_none_found">No widgets found on this device.</string>
+
+    <!-- Pinned shortcuts -->
+    <string name="shortcut_unavailable">This shortcut is no longer available</string>
+    <string name="shortcut_pin_title">Add to home screen?</string>
+    <string name="shortcut_pin_from">From %1$s</string>
+    <string name="shortcut_pin_add">Add</string>
+    <string name="shortcut_pin_failed">Couldn\'t confirm the shortcut was pinned</string>
+    <string name="shortcut_unpin_failed">Couldn\'t remove the shortcut</string>
+
+    <!-- Now Playing -->
+    <string name="now_playing_placeholder">Now Playing</string>
+    <string name="now_playing_enable_access">Enable Now Playing access</string>
+    <string name="now_playing_open_failed">Can\'t open the app that\'s playing</string>
+    <string name="now_playing_unknown_title">Unknown title</string>
+    <string name="now_playing_previous">Previous</string>
+    <string name="now_playing_play_pause">Play/pause</string>
+    <string name="now_playing_next">Next</string>
+    <plurals name="widget_clock_notification_count">
+        <item quantity="one">%1$d notification</item>
+        <item quantity="other">%1$d notifications</item>
+    </plurals>
+    <plurals name="widget_clock_event_in_minutes">
+        <item quantity="one">%1$s  in %2$d minute</item>
+        <item quantity="other">%1$s  in %2$d minutes</item>
+    </plurals>
+    <plurals name="widget_clock_event_in_hours">
+        <item quantity="one">%1$s  in %2$d hour</item>
+        <item quantity="other">%1$s  in %2$d hours</item>
+    </plurals>
+    <plurals name="settings_frequent_excluded_count">
+        <item quantity="one">%1$d app kept out</item>
+        <item quantity="other">%1$d apps kept out</item>
+    </plurals>
+</resources>
